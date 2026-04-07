@@ -50,7 +50,6 @@ The overall risk level has been evaluated as:
 
 due to the presence of critical vulnerabilities and exposed services.
 
-
 ##  Recommendations
 
 ### Technical
@@ -58,12 +57,27 @@ due to the presence of critical vulnerabilities and exposed services.
 - Close unnecessary ports
 - Enforce HTTPS
 - Implement firewall rules
+  
+## 💻 Commands Used
+
+### Nmap Scan
+Basic service and version detection:
+nmap -sV 192.168.1.XXX
+Advanced scan (stealth + OS detection):
+nmap -sS -A 192.168.1.XXX
+### Wireshark Analysis
+Filters used during traffic analysis:
+tcp.flags.syn == 1 && tcp.flags.ack == 0
+dns
+http
+icmp
+for OT/mudbus:
+tcp.port == 502
 
 ### Organizational
 - Define security policies
 - Improve access management
 - Provide user awareness training
-
 
 ##  Standards Applied
 - ISO/IEC 27001
